@@ -1,0 +1,90 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $B_n=\\binom{2n}{n}$ be the central binomial coefficient. Is there an absolute constant $C>0$ such that for every positive integer $n$,",
+      "id": "uniform-bound",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧\n  ∀ n : ℕ,\n    Finset.sum ((Finset.range (n + 1)).filter\n      (fun p : ℕ => p.Prime ∧ ¬ p ∣ Nat.centralBinom n))\n      (fun p : ℕ => (1 : ℝ) / (p : ℝ)) ≤ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\sum_{\\substack{p\\le n,\\ p\\ \\mathrm{prime}\\\\p\\nmid B_n}}\\frac{1}{p}\\le C",
+      "id": "prime-sum",
+      "lean_fragment": "Finset.sum ((Finset.range (n + 1)).filter\n      (fun p : ℕ => p.Prime ∧ ¬ p ∣ Nat.centralBinom n))\n      (fun p : ℕ => (1 : ℝ) / (p : ℝ)) ≤ C",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "指标 $n$ 为正整数，倒数和与上界均在实数中计算。空和为零。常数与 $n$ 无关。",
+      "id": "positive-index",
+      "lean_fragment": "∃ C : ℝ, 0 < C ∧\n  ∀ n : ℕ,\n    Finset.sum ((Finset.range (n + 1)).filter\n      (fun p : ℕ => p.Prime ∧ ¬ p ∣ Nat.centralBinom n))\n      (fun p : ℕ => (1 : ℝ) / (p : ℝ)) ≤ C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-45e2be62ede5095fc2399935133decdfa04eaf76",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target states the complete uniform-boundedness question as a closed proposition. It uses a finite prime sum with real reciprocals of the primes passing the nondivisibility filter.",
+      "credit": "Paul Erdős, Ronald Graham, Imre Ruzsa and Ernst Straus asked about unboundedness in their 1975 paper. Erdős explicitly credits the four authors in his 1979 restatement.",
+      "motivation": "A single bound on the reciprocal sum of nondividing primes would bound the deficit from the full prime reciprocal sum at every index. The known moment limits describe the behavior on a set of density one.",
+      "statement": "Let $B_n=\\binom{2n}{n}$ be the central binomial coefficient. Is there an absolute constant $C>0$ such that for every positive integer $n$,\n\n$$\n\\sum_{\\substack{p\\le n,\\ p\\ \\mathrm{prime}\\\\p\\nmid B_n}}\\frac{1}{p}\\le C\n$$\n\nholds?",
+      "title": "Central binomial coefficients and nondividing prime reciprocals (Erdős Problem 377)"
+    },
+    "zh": {
+      "contribution": "冻结 Lean 目标用有限素数和与实数倒数写出完整的统一有界性命题。对这条闭命题作出证明或否证即可回答原问。",
+      "credit": "Paul Erdős、Ronald Graham、Imre Ruzsa 和 Ernst Straus 在 1975 年合著论文中提出无界性问题。Erdős 于 1979 年重述统一有界的猜想，并明确归功于四位合作者。",
+      "motivation": "若不整除的素数倒数和存在统一上界，每个指标下的整除素数倒数和相对全体素数倒数和的亏损都受控。已知矩极限描述的是自然密度为一的指标上的行为。",
+      "statement": "记中心二项式系数为 $B_n=\\binom{2n}{n}$。 是否存在绝对常数 $C>0$，使每个正整数 $n$ 都满足\n\n$$\n\\sum_{\\substack{p\\le n,\\ p\\ \\mathrm{prime}\\\\p\\nmid B_n}}\\frac{1}{p}\\le C\n$$？",
+      "title": "Erdős 第 377 题：不整除中心二项式系数的素数倒数和的统一上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-234919-256D-NondividingPrimeReciprocalsAreUniformlyBounded",
+  "review_scope": {
+    "boundary_cases": "Lean 的 n=0 和题面的 n=1 都给空和。n=3 时 B_3=20，p=3 在 p≤n 的版本中贡献 1/3，显示 Er79 的严格截点确有逐项差异。",
+    "correspondence": {
+      "conclusion": "存在同一个正实数 C 控制所有 n 的实数有限和。若已知非严格上界 C，改用 C+1 即得到严格上界。严格上界本身也是非严格上界。",
+      "correspondence": "主来源、冻结双语题面及 Lean 都用 p≤n。Er79 用 p<n，放宽到 p≤n 至多多一项，且至多为 1/2。加大见证常数即可双向对应有界性。在主来源的范围内，冻结有限和逐项相等。",
+      "definitions": "B_n 是 Nat.centralBinom n。range (n + 1) 包含 n，按 p.Prime 和 ¬ p ∣ Nat.centralBinom n 过滤，再以实数求和 1 / p。",
+      "hypotheses": "原问在正整数 n 上量化，冻结 Lean 在自然数上量化。额外的 n=0 只有候选 p=0，素性过滤后为空和，任何正实数 C 均满足该项。",
+      "reviewer": "site-review-c_o1EsWsIiGeDNBO7yuXDQLxzYs0QsnVhfRo49y6cdI",
+      "scope": "本条对应 Erdős 377 的不整除素数倒数和的一致有界性。整除素数的首项系数、准确素数幂分布窗口及平方自由性在原文各有单独陈述。",
+      "source_statement": "EGRS75 印刷页 83 引言定义 f(n) 并问其是否无界，页 90 式（7）后的第二行再次提出其有界性。Er79 印刷页 67《Factorial Powers》第 1 题前两句明确猜想同一个绝对常数给出严格上界。"
+    },
+    "dependencies": "冻结文件仅导入 Mathlib，正文用 Nat.centralBinom、Finset.range、filter、sum、自然数素性和整除以及实数运算。固定 Formal Conjectures 声明提供文字对照。",
+    "domains": "指标和素数是自然数，整除在自然数中判定，分母 p 先转为实数。每个素数 p≥2，所以每项的实数倒数有定义。",
+    "nonvacuity": "n=3 时实际存在满足素性和不整除条件的 p=3。正 C 约束对空和自动成立，同时仍需一个 C 控制所有正指标。",
+    "preparer": "site-publication-45e2be62ede5095fc2399935133decdfa04eaf76",
+    "reviewer": "site-review-c_o1EsWsIiGeDNBO7yuXDQLxzYs0QsnVhfRo49y6cdI",
+    "source_sha256": "73d42d54e40a9975fabcaf82387c9626d4b7cbca1af5900eb3da9598a52b57c2",
+    "target_digest": "86385b3e5027f606da3e1502258740e9a2a5f713a112b80c1b0f1600afe0417f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Ronald Graham",
+      "Imre Ruzsa",
+      "Ernst Straus"
+    ],
+    "locator": "Printed p. 83, introduction, definition of the reciprocal sum and the sentence on its potential unboundedness. Printed p. 90, after equation (7). Erdős restates the conjecture in 1979, p. 67, Problem 1.",
+    "path": "README.md",
+    "prior_credit": "Erdős credits the four authors jointly in the 1979 restatement. Their 1975 Theorems 2 and 3 and their corollary give two moment limits and concentration in density. Equation (7) supplies a fixed positive-coefficient lower bound for the complementary sum, which with the prime harmonic estimate gives a logarithmic upper bound here.",
+    "revision": "45e2be62ede5095fc2399935133decdfa04eaf76",
+    "sha256": "73d42d54e40a9975fabcaf82387c9626d4b7cbca1af5900eb3da9598a52b57c2"
+  },
+  "source_digest": "73d42d54e40a9975fabcaf82387c9626d4b7cbca1af5900eb3da9598a52b57c2",
+  "sources": {
+    "README.md": {
+      "sha256": "73d42d54e40a9975fabcaf82387c9626d4b7cbca1af5900eb3da9598a52b57c2"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\n∃ C : ℝ, 0 < C ∧\n  ∀ n : ℕ,\n    Finset.sum ((Finset.range (n + 1)).filter\n      (fun p : ℕ => p.Prime ∧ ¬ p ∣ Nat.centralBinom n))\n      (fun p : ℕ => (1 : ℝ) / (p : ℝ)) ≤ C\n)\n",
+    "state": "preparing",
+    "target_digest": "86385b3e5027f606da3e1502258740e9a2a5f713a112b80c1b0f1600afe0417f"
+  },
+  "target_id": "proposition"
+}
