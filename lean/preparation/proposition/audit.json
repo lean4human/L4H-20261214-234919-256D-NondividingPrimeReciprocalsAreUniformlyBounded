@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "原问的 n=1 无合格素数。Lean 额外的 n=0 也无合格素数，两项都由 0<C 自动覆盖。",
+      "clause": "uniform-bound",
+      "conclusion": "Lean 的实数和 ≤ C 等价于存在严格界，原弱界见证 C 可上调到 C+1。否定表示任意正阈值都能被超过。",
+      "definitions": "被控制的 f(n) 是印本第 83 页引言给出的非负有限和，中心二项式系数由 Nat.centralBinom n 表示。",
+      "dependencies": "全称量词和实数序提供统一界表述，有限和与正阈值的等价转换无需矩估计或渐近公式。",
+      "hypotheses": "Er79 对全部 n 作统一断言。冻结稿写出正整数域，Lean 增加的 n=0 无须另加任何实质假设。",
+      "nonvacuity": "B_3=20 且 3 不整除 20，所以有正倒数项 1/3，绝对常数真正约束非零和值。",
+      "quantifiers": "存在一个正实数 C 放在全称自然数指标的量词之前，因此同一个常数须覆盖全部正整数 n。",
+      "scope_and_credit": "对应四位作者在 EGRS75 第 83 页与第 90 页提出的问题，及 Erdős 在 Er79 第 67 页的共同归功。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "p=n 只可能改变一个素数项，改变量至多 1/2。n=3 时 1/3 项展示实际差异，且两种截点的统一有界性相同。",
+      "clause": "prime-sum",
+      "conclusion": "两语独立公式与 Lean 的有限和逐项相同。上界中的 ≤ 对应冻结稿的弱不等号。",
+      "definitions": "range (n + 1) 表示 0 到 n，p.Prime 筛出素数，否定整除筛出 p∤B_n，求和项为实数 1/p。",
+      "dependencies": "固定 Formal Conjectures 第 38–50 行对 1≤p≤n 的素数让整除项为零，与冻结稿直接过滤这些项等价。",
+      "hypotheses": "素性给出 p≥2，确保分母为正。自然数整除的右侧就是中心二项式系数，无额外数论限制。",
+      "nonvacuity": "n=3 的 p=2 由整除过滤去除，p=3 由不整除条件保留，两个判定方向都有具体例子。",
+      "quantifiers": "对每个 n 在有限集合中逐个索引 p，每个通过筛选的素数至多计入一次，求和上限包含 n。",
+      "scope_and_credit": "p≤n 与 EGRS75 印刷页 83、90 的不整除和及目录第 377 题一致，Er79 第 67 页的 p<n 提供等价重述。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "n=0 时 range (0+1) 只含 0，n=1 时 range (1+1) 只含 0 与 1，素性筛选均给空集。",
+      "clause": "positive-index",
+      "conclusion": "在正指标上成立的任一正界同时覆盖 Lean 中的额外零指标，反向取全称结论的正指标实例即可。",
+      "definitions": "倒数的分母由自然数 p 转为实数，Lean 求和项 `(1 : ℝ) / (p : ℝ)` 与中文假设相符。",
+      "dependencies": "零指标的扩张只使用范围定义、0 和 1 非素数、空有限和为零以及每个见证 C 为正。",
+      "hypotheses": "正实数 C 是存在量词的见证，素数条件阻止零进入分母，空和使用实数加法单位元零。",
+      "nonvacuity": "域包含任意大的正整数，未作密度或渐近限制。最小的非空实例之一是 n=3 的素数 p=3。",
+      "quantifiers": "中文假设中的正整数 n 和与 n 无关的常数由 ∃ C 后接 ∀ n 表达，零指标按空和处理。",
+      "scope_and_credit": "中文冻结稿第 35–45 行与英文稿第 3–19 行均保存四人原问的定义域。Lean 全自然数写法与固定声明等价。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "73d3000814952a44d2fda33eb64cbb730b53900c9fd1e34ab1ae3a27c2acbad1",
+  "repository": "lean4human/L4H-20261214-234919-256D-NondividingPrimeReciprocalsAreUniformlyBounded",
+  "reviewer_operation": "site-review-c_o1EsWsIiGeDNBO7yuXDQLxzYs0QsnVhfRo49y6cdI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "EGRS75 印刷页 83 在引言写明 p≤n、p 为素数、p∤B_n，并问能否判定 f(n) 无界，页 90 式（7）后再用有界性表述。Er79 印刷页 67 第 1 题前两句明确写 p<n、p∤B_n 和 f(n)<C，参考文献 6 指回 EGRS75。两个素数截点的和相差至多 1/2，严格和非严格的全局界可通过增大正实数上界互换。冻结目标额外的 n=0 为空和。因此该命题的成立或否定分别回答全局有界或无界，保留原问的全部范围。",
+  "source_digest": "73d42d54e40a9975fabcaf82387c9626d4b7cbca1af5900eb3da9598a52b57c2",
+  "target_id": "proposition"
+}
